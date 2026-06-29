@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROBLOX-BOT | المنصة الاحترافية الشاملة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="welcome-screen" class="full-screen-gate">
+        <div class="welcome-box">
+            <h1>🤖 ROBLOX-BOT <span>STORE</span></h1>
+            <p>سوق تفاعلي متجاوب بالكامل مع الجوال والكمبيوتر لشراء السكربتات</p>
+            <div class="gate-buttons">
+                <button class="btn-glow cyan" onclick="switchScreen('login-screen')">تسجيل الدخول</button>
+                <button class="btn-glow blue" onclick="switchScreen('register-screen')">إنشاء حساب جديد</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="login-screen" class="full-screen-gate hidden">
+        <div class="form-box border-cyan animate-fade">
+            <h2>🔐 تسجيل الدخول للنظام</h2>
+            <div class="input-group">
+                <label>👤 الاسم الكامل:</label>
+                <input type="text" id="login-name" placeholder="أدخل اسمك المسجل...">
+            </div>
+            <div class="input-group">
+                <label>🔑 كلمة السر:</label>
+                <input type="password" id="login-pass" placeholder="••••••••">
+            </div>
+            <button class="btn-primary" onclick="loginUser()">دخول آمن</button>
+            <button class="btn-link" onclick="switchScreen('welcome-screen')">رجوع للخلف</button>
+            <p id="login-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <div id="register-screen" class="full-screen-gate hidden">
+        <div class="form-box border-blue wide-box animate-fade">
+            <h2>📝 إنشاء حساب مطور جديد</h2>
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>👤 الاسم الكامل: <span class="help-tip" title="اكتب اسمك الحقيقي">؟</span></label>
+                    <input type="text" id="reg-name" placeholder="مثال: خالد">
+                </div>
+                <div class="input-group">
+                    <label>🎮 حساب روبلوكس: <span class="help-tip" title="اسمك داخل اللعبة">؟</span></label>
+                    <input type="text" id="reg-roblox" placeholder="Username">
+                </div>
+                <div class="input-group">
+                    <label>🎂 العمر:</label>
+                    <input type="number" id="reg-age" placeholder="15">
+                </div>
+                <div class="input-group">
+                    <label>🌍 الجنسية:</label>
+                    <input type="text" id="reg-national" placeholder="سعودي">
+                </div>
+                <div class="input-group">
+                    <label>💬 حساب ديسكورد:</label>
+                    <input type="text" id="reg-discord" placeholder="Discord User">
+                </div>
+                <div class="input-group">
+                    <label>📱 تيك توك (اختياري):</label>
+                    <input type="text" id="reg-tiktok" placeholder="@Username">
+                </div>
+                <div class="input-group grid-full">
+                    <label>🔑 تعيين كلمة السر:</label>
+                    <input type="password" id="reg-pass" placeholder="ضع كلمة سر قوية">
+                </div>
+            </div>
+            <button class="btn-primary" onclick="registerUser()">تأكيد الحساب والتشغيل</button>
+            <button class="btn-link" onclick="switchScreen('welcome-screen')">إلغاء والعودة</button>
+            <p id="reg-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <div id="main-store-screen" class="store-layout hidden">
+        <header class="main-header">
+            <div class="logo">ROBLOX-BOT <span>STORE</span></div>
+            <div class="user-control">
+                <div class="welcome-text">أهلاً، <span id="user-display-name">..</span> ✨</div>
+                <button class="btn-admin-panel" onclick="openAdminModal()">🛠️ لوحة التحكم</button>
+                <button class="btn-logout-main" onclick="logoutMain()">خروج</button>
+            </div>
+        </header>
+
+        <main class="store-container">
+            <div id="player-tracking-zone" class="tracking-container hidden">
+                <h4>📦 تتبع طلباتك الحالية من الإدارة:</h4>
+                <div id="tracking-cards-area"></div>
+            </div>
+
+            <section class="store-section">
+                <div class="section-header">
+                    <h3>👑 عروض وإصدارات الإدارة الرسمية</h3>
+                    <p>سكربتات حصرية ومضمونة 100% مع نظام تتبع تسليم فوري</p>
+                </div>
+                <div class="grid-offers" id="admin-products-area"></div>
+            </section>
+
+            <hr class="section-divider">
+
+            <section class="store-section">
+                <div class="section-header flex-header">
+                    <div>
+                        <h3>🛒 سوق ومشاريع اللاعبين والمطورين</h3>
+                        <p>تصفح عروض المطورين المستقلين داخل السيرفر</p>
+                    </div>
+                    <button class="btn-add-offer" onclick="openPlayerModal()">➕ إضافة عرضك الخاص</button>
+                </div>
+                <div class="grid-offers" id="player-products-area"></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="player-modal" class="modal hidden">
+        <div class="modal-content animate-pop">
+            <h4>إضافة منتج أو عرض جديد بالسوق</h4>
+            <div class="input-group">
+                <label>🏷️ عنوان العرض:</label>
+                <input type="text" id="p-title" placeholder="مثال: سكربت تبرع متطور">
+            </div>
+            <div class="input-group">
+                <label>🖼️ رابط صورة العرض:</label>
+                <input type="text" id="p-img" placeholder="https://...">
+            </div>
+            <div class="input-group">
+                <label>🎥 رابط مقطع فيديو الشرح:</label>
+                <input type="text" id="p-video" placeholder="رابط يوتيوب أو تيك توك">
+            </div>
+            <div class="input-group">
+                <label>💰 السعر المطلوبة:</label>
+                <input type="text" id="p-price" placeholder="400 Robux">
+            </div>
+            <div class="input-group">
+                <label>📞 وسيلة التواصل:</label>
+                <input type="text" id="p-contact" placeholder="ديسكورد...">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="submitPlayerOffer()">نشر العرض الآن</button>
+                <button class="btn-danger-text" onclick="closePlayerModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-modal" class="modal hidden">
+        <div class="modal-content admin-box admin-wide animate-pop">
+            <h4>🔒 لوحة تحكم الإدارة والسيطرة الكاملة</h4>
+            
+            <div id="admin-auth-zone">
+                <p>يرجى إدخال رمز التحقق الإداري لفتح الصلاحيات:</p>
+                <input type="password" id="admin-pass-key" placeholder="رمز الدخول...">
+                <button class="btn-primary" onclick="verifyAdminKey()" style="margin-top:10px;">تحقق وفتح اللوحة</button>
+                <button class="btn-danger-text" onclick="closeAdminModal()" style="display:block; margin: 10px auto 0;">إلغاء</button>
+            </div>
+            
+            <div id="admin-control-zone" class="hidden">
+                <div class="admin-nav-tabs">
+                    <button id="tab-btn-products" class="tab-btn active" onclick="switchAdminTab('products')">📦 إدارة المنتجات</button>
+                    <button id="tab-btn-orders" class="tab-btn" onclick="switchAdminTab('orders')">📥 الطلبات الواردة</button>
+                    <button id="tab-btn-users" class="tab-btn" onclick="switchAdminTab('users')">👥 شاشة المستخدمين والبحث</button>
+                </div>
+
+                <div id="admin-tab-products" class="admin-tab-content">
+                    <div class="admin-grid-layout">
+                        <div class="admin-sub-box">
+                            <h5>➕ إضافة منتج إدارة رسمي جديد:</h5>
+                            <input type="text" id="a-title" placeholder="عنوان منتج الإدارة">
+                            <input type="text" id="a-desc" placeholder="وصف السكربت">
+                            <input type="text" id="a-img" placeholder="رابط صورة العرض">
+                            <input type="text" id="a-video" placeholder="رابط فيديو الشرح">
+                            <input type="text" id="a-price" placeholder="السعر">
+                            <button class="btn-glow cyan" onclick="submitAdminProduct()" style="padding:10px; font-size:13px; margin-top:10px; width:100%;">إضافة كمنتج رسمي</button>
+                        </div>
+                        <div class="admin-sub-box">
+                            <h5>🗑️ حذف منتجات الإدارة الرسمية:</h5>
+                            <div id="admin-own-products-list" class="scroll-list"></div>
+                        </div>
+                    </div>
+                    <h5 style="margin-top:15px;">🗑️ حذف مشاريع اللاعبين من السوق:</h5>
+                    <div id="admin-delete-list" class="scroll-list-half"></div>
+                </div>
+
+                <div id="admin-tab-orders" class="admin-tab-content hidden">
+                    <h5>📥 طلبات الشراء الواردة من اللاعبين:</h5>
+                    <div id="admin-orders-list" class="orders-management-list">
+                        </div>
+                </div>
+
+                <div id="admin-tab-users" class="admin-tab-content hidden">
+                    <div class="search-wrapper">
+                        <label>🔍 ابحث عن لاعب وحذفه فوراً عند الاستهبال:</label>
+                        <input type="text" id="admin-search-users" oninput="filterUsersList()" placeholder="اكتب اسم اللاعب...">
+                    </div>
+                    <h5>👥 الأعضاء المسجلين (يمكنك حذف أي لاعب من النظام بالكامل):</h5>
+                    <div id="admin-all-users-cards" class="users-grid-list"></div>
+                </div>
+
+                <button class="btn-danger-text" onclick="closeAdminModal()" style="margin-top:20px; width:100%; text-align:center; display:block; border-top:1px solid #252938; padding-top:10px;">إغلاق لوحة الإدارة</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
